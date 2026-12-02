@@ -15,7 +15,7 @@ Open the address `serve` prints. You need a server because `src/app.js` is an ES
 
 - `index.html`: the page
 - `style.css`: styles; the main color is `--accent`, with light and dark themes
-- `src/app.js`: cards, search, category filters, copy buttons, dark mode switch
+- `src/app.js`: cards, search (the matching text is highlighted), category filters, copy buttons, dark mode switch
 - `src/data/links.js`: **mock data**. `getLinks()` returns a fixed array; in a real app it would fetch from a server backed by a database.
 
 ## Deployment
