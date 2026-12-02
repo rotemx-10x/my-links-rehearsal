@@ -70,7 +70,36 @@ async function copyText(text) {
   if (!ok) throw new Error("copy failed");
 }
 
-function createCard(link) {
+// Fill `el` with `text`, wrapping each case-insensitive match of `query`
+// (already lower-cased) in a <mark>. Uses text nodes only, so link data is
+// never parsed as HTML.
+function setHighlightedText(el, text, query) {
+  if (!query) {
+    el.textContent = text;
+    return;
+  }
+  const parts = [];
+  let plainStart = 0;
+  let i = 0;
+  while (i <= text.length - query.length) {
+    // Compare slices of the original text, so indices stay correct even if
+    // toLowerCase() changes the length of some characters.
+    if (text.slice(i, i + query.length).toLowerCase() === query) {
+      if (i > plainStart) parts.push(text.slice(plainStart, i));
+      const mark = document.createElement("mark");
+      mark.textContent = text.slice(i, i + query.length);
+      parts.push(mark);
+      i += query.length;
+      plainStart = i;
+    } else {
+      i += 1;
+    }
+  }
+  if (plainStart < text.length) parts.push(text.slice(plainStart));
+  el.replaceChildren(...parts);
+}
+
+function createCard(link, query) {
   const li = document.createElement("li");
   li.className = "card";
 
@@ -83,11 +112,11 @@ function createCard(link) {
   a.href = link.url;
   a.target = "_blank";
   a.rel = "noopener noreferrer";
-  a.textContent = link.title;
+  setHighlightedText(a, link.title, query);
   h2.append(a);
 
   const desc = document.createElement("p");
-  desc.textContent = link.description;
+  setHighlightedText(desc, link.description, query);
 
   const url = document.createElement("span");
   url.className = "url";
@@ -129,7 +158,7 @@ function renderCards() {
     return inCategory && matches;
   });
 
-  cardsEl.replaceChildren(...visible.map(createCard));
+  cardsEl.replaceChildren(...visible.map((link) => createCard(link, query)));
   statusEl.textContent = visible.length
     ? `מוצגים ${visible.length} מתוך ${links.length} קישורים`
     : "לא נמצאו קישורים";

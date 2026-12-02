@@ -7,6 +7,8 @@
   --muted: #6b7280;
   --border: #e5e7eb;
   --radius: 12px;
+  --mark-bg: #fde68a;
+  --mark-text: #1f2937;
   color-scheme: light;
 }
 
@@ -18,6 +20,8 @@
   --text: #e5e7eb;
   --muted: #94a3b8;
   --border: #334155;
+  --mark-bg: #854d0e;
+  --mark-text: #fef9c3;
   color-scheme: dark;
 }
 
@@ -162,6 +166,14 @@ button {
 }
 
 .card p { margin: 0; color: var(--muted); flex: 1; }
+
+/* Search matches in card titles and descriptions. */
+.card mark {
+  background: var(--mark-bg);
+  color: var(--mark-text);
+  border-radius: 3px;
+  padding: 0 0.1em;
+}
 
 .card .url {
   font-size: 0.8rem;
